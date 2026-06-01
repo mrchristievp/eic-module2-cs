@@ -1,0 +1,469 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 2: Coordinate Plane and Problem Solving</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav id="top-nav">
+    <div class="nav-inner">
+      <span class="nav-logo">Module 2</span>
+      <ul>
+        <li><a href="#digital-space">Digital Space</a></li>
+        <li><a href="#coordinate-plane">Coordinate Plane</a></li>
+        <li><a href="#movement">Movement</a></li>
+        <li><a href="#debugging">Debugging</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#problem-solving">Problem Solving</a></li>
+        <li><a href="#review">Review</a></li>
+        <li><a href="#vocabulary">Vocab</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">Module 2</p>
+      <h1>Coordinates, Code, and Better Decisions</h1>
+      <p class="hero-sub">Learn how positions on a digital stage work, how to move sprites with precision, and how computer science solves real problems step by step.</p>
+    </div>
+  </header>
+
+  <div class="objectives-banner">
+    <div class="section-inner">
+      <h2>Learning Objectives</h2>
+      <p>By the end of this module, you should be able to:</p>
+      <ol>
+        <li>Identify points on the coordinate plane and explain how x and y values describe location</li>
+        <li>Use <code>.glide_to()</code> and <code>.go_to()</code> commands to place and move sprites</li>
+        <li>Use <code>.pen_down()</code> and related commands to draw lines between points</li>
+        <li>Distinguish between syntax errors and logic errors in code</li>
+        <li>Apply problem definition, decomposition, and brainstorming to complex challenges</li>
+      </ol>
+    </div>
+  </div>
+
+  <main>
+
+    <section id="digital-space">
+      <div class="section-inner">
+        <h2>Measurements in Digital Space</h2>
+        <p>Digital images and programs rely on measurement. In this course, the stage is a coordinate grid, and movement is measured in small units that let you place things exactly where you want.</p>
+        <p><strong>Pixels</strong> are tiny pieces that make up an image. <strong>PPI</strong> (pixels per inch) describes image density. <strong>Points</strong> are another way digital tools measure size, especially text.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h3>Pixels</h3>
+            <p>Small illuminated units that form pictures and graphics.</p>
+          </div>
+          <div class="concept-card">
+            <h3>PPI</h3>
+            <p>How many pixels appear in one inch of an image.</p>
+          </div>
+          <div class="concept-card">
+            <h3>Points</h3>
+            <p>A measurement used for things like font size (1 point = 1/72 inch).</p>
+          </div>
+        </div>
+
+        <div class="activity-block" id="digital-sort-activity">
+          <h3 class="activity-title">Activity: Sort the Terms</h3>
+          <p>Drag each chip into the correct category, or tap a chip then tap a target box.</p>
+
+          <div class="sort-arena">
+            <div class="sort-source" id="digital-source">
+              <div class="sort-chip" draggable="true" data-answer="pixel">Can become blurry when there are too few</div>
+              <div class="sort-chip" draggable="true" data-answer="ppi">A higher value means more detail in one inch</div>
+              <div class="sort-chip" draggable="true" data-answer="point">Commonly used to size text</div>
+              <div class="sort-chip" draggable="true" data-answer="pixel">Tiny unit that composes digital pictures</div>
+              <div class="sort-chip" draggable="true" data-answer="point">12 and 36 are common values</div>
+              <div class="sort-chip" draggable="true" data-answer="ppi">Directly affects image clarity and file size tradeoffs</div>
+            </div>
+
+            <div class="sort-targets sort-targets-3col">
+              <div class="sort-target" data-target="pixel">
+                <div class="sort-target-label">Pixels</div>
+                <div class="sort-drop-zone" id="digital-pixel"></div>
+              </div>
+              <div class="sort-target" data-target="ppi">
+                <div class="sort-target-label">PPI</div>
+                <div class="sort-drop-zone" id="digital-ppi"></div>
+              </div>
+              <div class="sort-target" data-target="point">
+                <div class="sort-target-label">Points</div>
+                <div class="sort-drop-zone" id="digital-point"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-controls">
+            <button class="btn-check" id="digital-check" disabled>Check Answers</button>
+            <button class="btn-reset" id="digital-reset">Reset</button>
+          </div>
+          <div class="activity-feedback" id="digital-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coordinate-plane">
+      <div class="section-inner">
+        <h2>The Coordinate Plane</h2>
+        <p>The coordinate plane is a grid with a horizontal <strong>x-axis</strong> and vertical <strong>y-axis</strong>. They intersect at the <strong>origin</strong>, which is <code>(0, 0)</code>.</p>
+        <p>A point like <code>(50, 100)</code> means move 50 units right along x, then 100 units up along y. A point like <code>(-100, -50)</code> means move left and down from the origin.</p>
+
+        <div class="activity-block" id="coordinate-quiz">
+          <h3 class="activity-title">Activity: Coordinate Sense Check</h3>
+          <p>Answer each question based on the coordinate rules used in Coding Bubbles.</p>
+
+          <div class="quiz-list">
+            <article class="quiz-card" data-id="0">
+              <h4>Question 1</h4>
+              <p>From <code>(0, 0)</code>, where is <code>(120, -40)</code>?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">Left and up</button>
+                <button class="choice-btn" data-choice="b">Right and down</button>
+                <button class="choice-btn" data-choice="c">Left and down</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="1">
+              <h4>Question 2</h4>
+              <p>Which point is on the y-axis?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">(0, 150)</button>
+                <button class="choice-btn" data-choice="b">(150, 0)</button>
+                <button class="choice-btn" data-choice="c">(-50, 75)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="2">
+              <h4>Question 3</h4>
+              <p>Which point is in the lower-left region relative to the origin?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">(70, -10)</button>
+                <button class="choice-btn" data-choice="b">(-80, 20)</button>
+                <button class="choice-btn" data-choice="c">(-80, -20)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+          </div>
+
+          <div class="activity-feedback" id="coordinate-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="movement">
+      <div class="section-inner">
+        <h2>Moving Sprites with Commands</h2>
+        <p>In Module 1, you moved sprites in one direction with commands like <code>move_right()</code>. In Module 2, you used <code>go_to(x, y)</code> and <code>glide_to(x, y)</code> to place sprites at exact coordinates.</p>
+        <p>When <code>pen_down()</code> is active, movement commands draw visible line segments between points.</p>
+
+        <div class="command-compare">
+          <div class="command-col">
+            <h3>Position Commands</h3>
+            <code class="code-block">sprite.go_to(-200, -200)
+sprite.glide_to(0, 0)
+sprite.glide_to(200, 200)</code>
+          </div>
+          <div class="command-col">
+            <h3>Drawing Commands</h3>
+            <code class="code-block">sprite.pen_down()
+sprite.set_color("green")
+sprite.pen_width(10)</code>
+          </div>
+        </div>
+
+        <div class="activity-block" id="movement-quiz">
+          <h3 class="activity-title">Activity: Predict the Program</h3>
+          <p>Use the sample logic from Module 2 to predict behavior.</p>
+
+          <div class="quiz-list">
+            <article class="quiz-card" data-id="0">
+              <h4>Question 1</h4>
+              <p>After this sequence, where does the sprite finish?</p>
+              <code class="code-inline">... pen_up(); glide_to(0, -100); turn_right(360)</code>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">(200, -200)</button>
+                <button class="choice-btn" data-choice="b">(0, -100)</button>
+                <button class="choice-btn" data-choice="c">(0, 0)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="1">
+              <h4>Question 2</h4>
+              <p>What does <code>pen_up()</code> change?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">Movement still happens, but no line is drawn</button>
+                <button class="choice-btn" data-choice="b">Sprite stops moving completely</button>
+                <button class="choice-btn" data-choice="c">Sprite speed becomes zero</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="2">
+              <h4>Question 3</h4>
+              <p>Which command directly sets the line thickness?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">set_speed(3)</button>
+                <button class="choice-btn" data-choice="b">set_color("green")</button>
+                <button class="choice-btn" data-choice="c">pen_width(10)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+          </div>
+
+          <div class="activity-feedback" id="movement-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="debugging">
+      <div class="section-inner">
+        <h2>Why Do We Debug? Logic vs Syntax Errors</h2>
+        <p>A <strong>syntax error</strong> is a code-writing mistake that prevents the program from running. A <strong>logic error</strong> lets the program run, but the outcome is wrong.</p>
+
+        <div class="bug-types">
+          <div class="bug-type-card">
+            <h3>Syntax Error</h3>
+            <p>Incorrectly written command (missing quote, parenthesis, or misspelled method) that stops execution.</p>
+            <code class="code-block">stage.set_background("summer)</code>
+          </div>
+          <div class="bug-type-card">
+            <h3>Logic Error</h3>
+            <p>The code runs, but behavior does not match the goal.</p>
+            <code class="code-block">sprite.go_to(200, -200)  # should have been 200, 200</code>
+          </div>
+        </div>
+
+        <div class="activity-block" id="debug-activity">
+          <h3 class="activity-title">Activity: Identify the Bug Type</h3>
+          <p>Classify each case as syntax or logic.</p>
+
+          <div class="debug-scenarios">
+            <article class="debug-scenario" data-id="0">
+              <p><strong>Case 1:</strong> Code runs, but the sprite stops on the wrong side of the screen.</p>
+              <div class="choice-row">
+                <button class="bug-choice" data-choice="syntax">Syntax Error</button>
+                <button class="bug-choice" data-choice="logic">Logic Error</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="debug-scenario" data-id="1">
+              <p><strong>Case 2:</strong> <code>sprite.glide_to(-200, 200</code> triggers an immediate crash.</p>
+              <div class="choice-row">
+                <button class="bug-choice" data-choice="syntax">Syntax Error</button>
+                <button class="bug-choice" data-choice="logic">Logic Error</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="debug-scenario" data-id="2">
+              <p><strong>Case 3:</strong> The script draws a shape, but it is not the intended shape.</p>
+              <div class="choice-row">
+                <button class="bug-choice" data-choice="syntax">Syntax Error</button>
+                <button class="bug-choice" data-choice="logic">Logic Error</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="debug-scenario" data-id="3">
+              <p><strong>Case 4:</strong> <code>sprte.pen_down()</code> fails because the command name is misspelled.</p>
+              <div class="choice-row">
+                <button class="bug-choice" data-choice="syntax">Syntax Error</button>
+                <button class="bug-choice" data-choice="logic">Logic Error</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+          </div>
+
+          <div class="activity-feedback" id="debug-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="section-inner">
+        <h2>Required Coding Project (100 pts)</h2>
+        <p><strong>Initials/About Me Project:</strong> Create a program that draws your initials and tells us a little about yourself using sprites, backgrounds, movement, colors, and text.</p>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>Project Checklist</h3>
+            <ul>
+              <li>Initials are clearly drawn on the stage</li>
+              <li>At least one line-drawing sequence uses coordinates</li>
+              <li>Design choices represent your interests or identity</li>
+              <li>Program runs without syntax errors</li>
+              <li>You can explain one design decision and one debugging fix</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <h3>Links</h3>
+            <p><a href="https://www.codesters.com/preview/46d8fec8b1d84be6ab7e13f8236827fe/" target="_blank" rel="noopener noreferrer">Open Starter Code</a></p>
+            <p><a href="https://docs.google.com/forms/d/1sOLW-wxLThE6Qs8NqTmJS7xZbufH34QVqOX0R1Mtwh4/edit" target="_blank" rel="noopener noreferrer">Project Reflection Form</a></p>
+            <p><a href="https://quizlet.com/598891955/vp-module-2-vocabulary-review-flash-cards/" target="_blank" rel="noopener noreferrer">Quizlet Review Set</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem-solving">
+      <div class="section-inner">
+        <h2>Computer Science as Problem Solving</h2>
+        <p>Computer science is not just coding commands. It is a way to solve problems better and faster by using a repeatable process.</p>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <h3>Step 1: Problem Definition</h3>
+            <p>Describe the problem as specifically as possible and identify the key details.</p>
+          </article>
+          <article class="step-card">
+            <h3>Step 2: Problem Decomposition</h3>
+            <p>Break a large problem into smaller parts that are easier to solve.</p>
+          </article>
+          <article class="step-card">
+            <h3>Step 3: Brainstorming</h3>
+            <p>Generate multiple possible solutions before choosing the best one.</p>
+          </article>
+        </div>
+
+        <div class="activity-block" id="problem-sort-activity">
+          <h3 class="activity-title">Activity: Match the Step</h3>
+          <p>Sort each statement into the correct problem-solving step.</p>
+
+          <div class="sort-arena">
+            <div class="sort-source" id="problem-source">
+              <div class="sort-chip" draggable="true" data-answer="definition">Collect details about who is affected and when it happens</div>
+              <div class="sort-chip" draggable="true" data-answer="decomposition">Split the challenge into smaller tasks</div>
+              <div class="sort-chip" draggable="true" data-answer="brainstorm">Generate five possible solutions before picking one</div>
+              <div class="sort-chip" draggable="true" data-answer="definition">Clarify the exact goal and constraints</div>
+              <div class="sort-chip" draggable="true" data-answer="decomposition">Assign each sub-problem to a separate checkpoint</div>
+              <div class="sort-chip" draggable="true" data-answer="brainstorm">Compare multiple ideas instead of using the first idea</div>
+            </div>
+
+            <div class="sort-targets sort-targets-3col">
+              <div class="sort-target" data-target="definition">
+                <div class="sort-target-label">Problem Definition</div>
+                <div class="sort-drop-zone" id="problem-definition"></div>
+              </div>
+              <div class="sort-target" data-target="decomposition">
+                <div class="sort-target-label">Decomposition</div>
+                <div class="sort-drop-zone" id="problem-decomposition"></div>
+              </div>
+              <div class="sort-target" data-target="brainstorm">
+                <div class="sort-target-label">Brainstorming</div>
+                <div class="sort-drop-zone" id="problem-brainstorm"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-controls">
+            <button class="btn-check" id="problem-check" disabled>Check Answers</button>
+            <button class="btn-reset" id="problem-reset">Reset</button>
+          </div>
+          <div class="activity-feedback" id="problem-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="section-inner">
+        <h2>Module 2 Test Review</h2>
+        <p>Use this quick check to prepare for the module review. Focus on vocabulary, coordinate interpretation, and program behavior.</p>
+
+        <div class="activity-block" id="review-quiz">
+          <h3 class="activity-title">Code Prediction Check</h3>
+          <p>Read the code and answer the questions. This mirrors the Module 2 review style.</p>
+
+          <code class="code-block">stage.set_background("grid")
+sprite = codesters.Sprite("person1")
+sprite.glide_to(-200, -200)
+sprite.pen_down()
+sprite.set_speed(3)
+sprite.set_color("green")
+sprite.pen_width(10)
+sprite.glide_to(-200, 200)
+sprite.glide_to(0, 0)
+sprite.glide_to(200, 200)
+sprite.glide_to(200, -200)
+sprite.pen_up()
+sprite.glide_to(0, -100)
+sprite.turn_right(360)</code>
+
+          <div class="quiz-list review-quiz-list">
+            <article class="quiz-card" data-id="0">
+              <h4>Question 1</h4>
+              <p>After the full script, where is the sprite?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">(0, -100)</button>
+                <button class="choice-btn" data-choice="b">(200, -200)</button>
+                <button class="choice-btn" data-choice="c">(0, 0)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="1">
+              <h4>Question 2</h4>
+              <p>Which command ends the drawing part of the program?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">set_speed(3)</button>
+                <button class="choice-btn" data-choice="b">pen_up()</button>
+                <button class="choice-btn" data-choice="c">turn_right(360)</button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+
+            <article class="quiz-card" data-id="2">
+              <h4>Question 3</h4>
+              <p>Which change below would be a logic error (not syntax)?</p>
+              <div class="choice-row">
+                <button class="choice-btn" data-choice="a">Removing a closing parenthesis from <code>glide_to()</code></button>
+                <button class="choice-btn" data-choice="b">Changing <code>glide_to(200, 200)</code> to <code>glide_to(200, -200)</code></button>
+                <button class="choice-btn" data-choice="c">Misspelling <code>sprite</code> as <code>sprtie</code></button>
+              </div>
+              <div class="scenario-feedback"></div>
+            </article>
+          </div>
+
+          <div class="activity-feedback" id="review-feedback"></div>
+        </div>
+
+        <div class="review-links">
+          <p><a href="https://b.socrative.com/login/student/" target="_blank" rel="noopener noreferrer">Socrative Student Login</a> | Room Name: <strong>VPTWO</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vocabulary">
+      <div class="section-inner">
+        <h2>Key Vocabulary</h2>
+        <p class="vocab-hint">Click any card to flip it.</p>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>pixels</dt></div><div class="vocab-back"><dd>Tiny units that compose digital images on a screen</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>PPI</dt></div><div class="vocab-back"><dd>Pixels per inch; higher values increase detail density</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>coordinate plane</dt></div><div class="vocab-back"><dd>A grid with x-axis and y-axis used to locate points</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>origin</dt></div><div class="vocab-back"><dd>The center point (0, 0) where x-axis and y-axis intersect</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>(x, y) coordinates</dt></div><div class="vocab-back"><dd>Pair of values describing horizontal and vertical position</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>point</dt></div><div class="vocab-back"><dd>A location on the coordinate plane identified by coordinates</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>syntax error</dt></div><div class="vocab-back"><dd>Code writing mistake that prevents the program from running</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>logic error</dt></div><div class="vocab-back"><dd>Program runs, but behavior does not match intended goal</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>problem definition</dt></div><div class="vocab-back"><dd>Clearly describe the challenge and relevant details</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>problem decomposition</dt></div><div class="vocab-back"><dd>Break a large problem into smaller, manageable parts</dd></div></div></div>
+          <div class="vocab-card"><div class="vocab-inner"><div class="vocab-front"><dt>brainstorming</dt></div><div class="vocab-back"><dd>Generate multiple solution ideas before deciding</dd></div></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
